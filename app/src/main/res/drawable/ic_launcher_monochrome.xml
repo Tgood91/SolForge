@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Hexagonal forge frame (safe zone centered inside 108dp canvas) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M54,28 L76,41 L76,67 L54,80 L32,67 L32,41 Z M54,34.5 L37.8,43.9 L37.8,64.1 L54,73.5 L70.2,64.1 L70.2,43.9 Z"
+        android:fillType="evenOdd" />
+    <!-- Inner Solidity-inspired diamond -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M54,40 L64.5,54 L54,60 L43.5,54 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M54,62.5 L63.5,57 L54,69 L44.5,57 Z" />
+</vector>

@@ -32,9 +32,11 @@ private val SolForgeDarkColorScheme = darkColorScheme(
     onSurface = TextPrimaryDark,
     surfaceVariant = ObsidianSurfaceElevated,
     onSurfaceVariant = TextSecondaryDark,
+    surfaceContainerLowest = ObsidianCanvas,
     surfaceContainerLow = ObsidianSurface,
     surfaceContainer = ObsidianSurfaceElevated,
     surfaceContainerHigh = ObsidianSurfaceHigh,
+    surfaceContainerHighest = ObsidianOutline,
     outline = ObsidianOutline,
     outlineVariant = ObsidianOutlineSubtle
 )
