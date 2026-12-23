@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.content.ClipData
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -15,9 +16,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -25,6 +26,7 @@ import com.example.compiler.CompiledContractArtifact
 import com.example.compiler.SolidityCompiler
 import com.example.ui.theme.MonoFontFamily
 import com.example.viewmodel.StudioUiState
+import kotlinx.coroutines.launch
 
 private enum class ArtifactViewMode(val label: String) {
     GAS("Gas Profiler"),
@@ -45,7 +47,13 @@ fun ArtifactsScreen(
     onConsumeRequestedMode: () -> Unit,
     onCopyFeedback: (String) -> Unit
 ) {
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
+    val coroutineScope = rememberCoroutineScope()
+    val copyToClipboard: (String, String) -> Unit = { label, text ->
+        coroutineScope.launch {
+            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(label, text)))
+        }
+    }
     var mode by remember { mutableStateOf(ArtifactViewMode.GAS) }
     LaunchedEffect(state.requestedArtifactMode) {
         when (state.requestedArtifactMode) {
@@ -171,18 +179,18 @@ fun ArtifactsScreen(
             ArtifactViewMode.ABI -> AbiInspectorSection(
                 artifact = active,
                 onCopyAbi = {
-                    clipboard.setText(AnnotatedString(active.abiJson))
+                    copyToClipboard("${active.contractName} ABI", active.abiJson)
                     onCopyFeedback("Copied ${active.contractName} ABI JSON")
                 }
             )
             ArtifactViewMode.EVM -> EvmBytecodeSection(
                 artifact = active,
                 onCopyCreation = {
-                    clipboard.setText(AnnotatedString(active.creationBytecodeHex))
+                    copyToClipboard("${active.contractName} Creation Bytecode", active.creationBytecodeHex)
                     onCopyFeedback("Copied creation bytecode (${active.creationSizeBytes} B)")
                 },
                 onCopyRuntime = {
-                    clipboard.setText(AnnotatedString(active.runtimeBytecodeHex))
+                    copyToClipboard("${active.contractName} Runtime Bytecode", active.runtimeBytecodeHex)
                     onCopyFeedback("Copied runtime bytecode (${active.runtimeSizeBytes} B)")
                 }
             )

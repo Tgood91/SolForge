@@ -119,8 +119,8 @@ class SolidityParser(
             when (current().type) {
                 TokenType.FUNCTION -> parseFunction()?.let { functions.add(it) }
                 TokenType.CONSTRUCTOR -> constructor = parseConstructor()
-                TokenType.RECEIVE -> parseSpecialFunction(isReceive = true)?.let { functions.add(it) }
-                TokenType.FALLBACK -> parseSpecialFunction(isReceive = false)?.let { functions.add(it) }
+                TokenType.RECEIVE -> parseSpecialFunction(isReceive = true).let { functions.add(it) }
+                TokenType.FALLBACK -> parseSpecialFunction(isReceive = false).let { functions.add(it) }
                 TokenType.MODIFIER -> parseModifier()?.let { modifiers.add(it) }
                 TokenType.EVENT -> parseEvent()?.let { events.add(it) }
                 TokenType.ERROR -> parseErrorDecl()?.let { errors.add(it) }

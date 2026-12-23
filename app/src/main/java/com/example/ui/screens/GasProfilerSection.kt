@@ -79,7 +79,7 @@ fun GasProfilerSection(
         }
     }
     var useCustomGwei by remember(estimatorChain.chainId) { mutableStateOf(false) }
-    var customGwei by remember(estimatorChain.chainId) { mutableStateOf(defaultGwei.toFloat().coerceIn(0.005f, 100f)) }
+    var customGwei by remember(estimatorChain.chainId) { mutableFloatStateOf(defaultGwei.toFloat().coerceIn(0.005f, 100f)) }
     val activeGwei = if (useCustomGwei) customGwei.toDouble() else defaultGwei
 
     var fnFilter by remember { mutableStateOf(GasFnFilter.ALL) }

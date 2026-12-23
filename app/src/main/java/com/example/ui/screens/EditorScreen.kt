@@ -84,7 +84,7 @@ fun EditorScreen(
 ) {
     var diagnosticsExpanded by remember { mutableStateOf(false) }
     var showSymbolBar by remember { mutableStateOf(true) }
-    var editorFontSizeSp by remember { mutableStateOf(13f) }
+    var editorFontSizeSp by remember { mutableFloatStateOf(13f) }
     val syntaxTransform = remember(darkTheme) { SoliditySyntaxTransformation(darkTheme) }
     val codeVerticalScroll = rememberScrollState()
     val codeHorizontalScroll = rememberScrollState()

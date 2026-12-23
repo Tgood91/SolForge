@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import android.content.ClipData
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
@@ -18,11 +19,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -33,6 +34,7 @@ import com.example.compiler.SolidityCompiler
 import com.example.evm.*
 import com.example.ui.theme.MonoFontFamily
 import com.example.viewmodel.StudioUiState
+import kotlinx.coroutines.launch
 
 @Composable
 fun DeployScreen(
@@ -50,7 +52,13 @@ fun DeployScreen(
     onCopyFeedback: (String) -> Unit
 ) {
     val context = LocalContext.current
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
+    val coroutineScope = rememberCoroutineScope()
+    val copyToClipboard: (String, String) -> Unit = { label, text ->
+        coroutineScope.launch {
+            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(label, text)))
+        }
+    }
     val deployableArtifacts = remember(state.compiledArtifactsByName) {
         state.compiledArtifactsByName.values.filter { !it.contractName.endsWith("Test") }
             .ifEmpty { state.compiledArtifactsByName.values.toList() }
@@ -312,7 +320,7 @@ fun DeployScreen(
                         estimatedGasByFn = gasByFn,
                         onCallFunction = onCallFunction,
                         onCopyAddress = {
-                            clipboard.setText(AnnotatedString(instance.address))
+                            copyToClipboard("Contract Address", instance.address)
                             onCopyFeedback("Copied address ${instance.address.take(12)}...")
                         }
                     )
@@ -380,11 +388,11 @@ fun DeployScreen(
                     compilerSettings = state.compilerSettings,
                     onRefreshTelemetry = { onFetchTelemetry(state.selectedDeployChain) },
                     onCopyScript = { script ->
-                        clipboard.setText(AnnotatedString(script))
+                        copyToClipboard("Foundry Deploy Script", script)
                         onCopyFeedback("Copied ${state.selectedDeployChain.name} Foundry deploy script")
                     },
                     onCopyCalldata = { calldata ->
-                        clipboard.setText(AnnotatedString(calldata))
+                        copyToClipboard("Deployment Calldata", calldata)
                         onCopyFeedback("Copied ABI-encoded deployment calldata")
                     },
                     onShareScript = { script ->

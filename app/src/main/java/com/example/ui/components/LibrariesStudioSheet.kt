@@ -1,7 +1,7 @@
 package com.example.ui.components
 
+import android.content.ClipData
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -10,22 +10,25 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.OpenInNew
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import com.example.compiler.*
 import com.example.ui.theme.MonoFontFamily
+import kotlinx.coroutines.launch
 
 private enum class LibrariesTab(val label: String) {
     FACTORIES("Factories"),
@@ -94,7 +97,7 @@ fun LibrariesStudioSheet(
                             Icon(
                                 imageVector = when (tab) {
                                     LibrariesTab.FACTORIES -> Icons.Filled.Factory
-                                    LibrariesTab.RESOURCES -> Icons.Filled.MenuBook
+                                    LibrariesTab.RESOURCES -> Icons.AutoMirrored.Filled.MenuBook
                                     LibrariesTab.SOLADY -> Icons.Filled.Bolt
                                     LibrariesTab.OPENZEPPELIN -> Icons.Filled.Shield
                                     LibrariesTab.WIZARD -> Icons.Filled.AutoFixHigh
@@ -340,7 +343,13 @@ private fun ResourcesCatalogPane(
     onCopyFeedback: (String) -> Unit
 ) {
     val context = LocalContext.current
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
+    val coroutineScope = rememberCoroutineScope()
+    val copyToClipboard: (String, String) -> Unit = { label, text ->
+        coroutineScope.launch {
+            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(label, text)))
+        }
+    }
     var search by remember { mutableStateOf("") }
     var selectedCategory by remember { mutableStateOf<ResourceCategory?>(null) }
 
@@ -480,7 +489,7 @@ private fun ResourcesCatalogPane(
                         if (res.contractAddress != null) {
                             OutlinedButton(
                                 onClick = {
-                                    clipboard.setText(AnnotatedString(res.contractAddress))
+                                    copyToClipboard("${res.name} Address", res.contractAddress)
                                     onCopyFeedback("Copied ${res.name} address")
                                 },
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
@@ -508,7 +517,7 @@ private fun ResourcesCatalogPane(
                         } else {
                             OutlinedButton(
                                 onClick = {
-                                    clipboard.setText(AnnotatedString(res.url))
+                                    copyToClipboard("${res.name} URL", res.url)
                                     onCopyFeedback("Copied ${res.name} URL")
                                 },
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
@@ -523,11 +532,11 @@ private fun ResourcesCatalogPane(
                             FilledTonalButton(
                                 onClick = {
                                     val opened = runCatching {
-                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(res.url)))
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, res.url.toUri()))
                                         true
                                     }.getOrDefault(false)
                                     if (!opened) {
-                                        clipboard.setText(AnnotatedString(res.url))
+                                        copyToClipboard("${res.name} URL", res.url)
                                         onCopyFeedback("Copied URL: ${res.url}")
                                     }
                                 },
@@ -536,7 +545,7 @@ private fun ResourcesCatalogPane(
                                     .weight(1.1f)
                                     .heightIn(min = 48.dp)
                             ) {
-                                Icon(Icons.Outlined.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(5.dp))
                                 Text("Open Docs", maxLines = 1)
                             }

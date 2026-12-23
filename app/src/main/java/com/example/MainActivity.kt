@@ -403,7 +403,7 @@ private fun CompilerSettingsBottomSheet(
     var solcVersion by remember(settings) { mutableStateOf(settings.solcVersion) }
     var evmVersion by remember(settings) { mutableStateOf(settings.evmVersion) }
     var optimizerEnabled by remember(settings) { mutableStateOf(settings.optimizerEnabled) }
-    var optimizerRuns by remember(settings) { mutableStateOf(settings.optimizerRuns.toFloat()) }
+    var optimizerRuns by remember(settings) { mutableFloatStateOf(settings.optimizerRuns.toFloat()) }
     var soladyEnabled by remember(settings) { mutableStateOf(settings.soladyEnabled) }
     var openZeppelinEnabled by remember(settings) { mutableStateOf(settings.openZeppelinEnabled) }
 
