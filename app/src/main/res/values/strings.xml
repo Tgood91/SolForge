@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">SolForge</string>
+    <string name="nav_editor">Editor</string>
+    <string name="nav_artifacts">Build</string>
+    <string name="nav_deploy">Deploy</string>
+    <string name="nav_chains">Chains</string>
+    <string name="nav_tests">Tests</string>
+    <string name="action_compile">Compile</string>
+    <string name="action_new_file">New File</string>
+    <string name="action_save">Save</string>
+    <string name="action_deploy_local">Deploy to Local EVM</string>
+    <string name="action_run_tests">Run All Tests</string>
+    <string name="action_export_blueprint">Export Deploy Script</string>
+    <string name="action_copy_abi">Copy ABI</string>
+    <string name="action_copy_bytecode">Copy Bytecode</string>
+    <string name="action_refresh_rpc">Refresh Live RPC</string>
+    <string name="cd_compiler_settings">Compiler Settings</string>
+    <string name="cd_create_contract">Create new Solidity contract</string>
+    <string name="cd_delete_contract">Delete contract file</string>
+    <string name="cd_hero_banner">SolForge geometric circuit banner</string>
+    <string name="cd_copy_output">Copy output to clipboard</string>
+    <string name="cd_share_script">Share deployment script</string>
+    <string name="cd_close_dialog">Close dialog</string>
+    <string name="cd_run_single_test">Run individual test</string>
+    <string name="cd_mine_block">Mine next local block</string>
+    <string name="cd_reset_evm">Reset local EVM state</string>
+</resources>
