@@ -74,6 +74,31 @@ app/src/main/java/com/example/
 └── MainActivity.kt
 ```
 
+## GitHub Codespaces (lightweight)
+
+SolForge includes a minimal [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json) (Java 21 + Android CLI tools, no emulator bloat) so you can compile, test, and lint from the browser:
+
+1. Open the repo in **Code → Codespaces → Create codespace on main**.
+2. Wait for `.devcontainer/post-create.sh` to set up `local.properties` and a gitignored `debug.keystore`.
+3. Run:
+   ```bash
+   ./gradlew test
+   ./gradlew lintDebug
+   ./gradlew assembleDebug
+   ```
+
+## Helpful repositories
+
+| Repository | Why it's useful with SolForge |
+|---|---|
+| [OpenZeppelin/openzeppelin-contracts](https://github.com/OpenZeppelin/openzeppelin-contracts) | Audited ERC-20/721/1155, access control, and security primitives (bundled reference patterns) |
+| [Vectorized/solady](https://github.com/Vectorized/solady) | Gas-optimized Solidity libraries (`Ownable`, `ReentrancyGuardTransient`, `ECDSA`, `SafeTransferLib`) |
+| [foundry-rs/foundry](https://github.com/foundry-rs/foundry) | Fast Solidity toolkit (`forge`, `cast`, `anvil`) matching SolForge's exported deploy scripts |
+| [ethereum-lists/chains](https://github.com/ethereum-lists/chains) | Canonical EVM chain IDs, RPC metadata, and explorer definitions |
+| [pcaversaccio/createx](https://github.com/pcaversaccio/createx) | Deterministic `CREATE2` / `CREATE3` factory deployments across EVM chains |
+| [mds1/multicall](https://github.com/mds1/multicall) | Batched on-chain reads via `Multicall3` |
+| [devcontainers/templates](https://github.com/devcontainers/templates) | Minimal, fast devcontainer templates for keeping Codespaces lightweight |
+
 ## Safety note
 
 SolForge is a development and learning tool. The local EVM is a sandbox — test here first, and always audit and test on a testnet (Base Sepolia / Ethereum Sepolia are in the registry) before anything touches mainnet funds.
